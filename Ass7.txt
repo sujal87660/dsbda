@@ -1,0 +1,30 @@
+import nltk
+from nltk.tokenize import word_tokenize
+from nltk.corpus import stopwords
+from nltk.stem import PorterStemmer, WordNetLemmatizer
+from nltk import pos_tag
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+nltk.download(['punkt', 'stopwords', 'averaged_perceptron_tagger', 'wordnet'])
+
+text = "Data Science is very interesting and useful"
+
+tokens = word_tokenize(text.lower())
+pos_tags = pos_tag(tokens)
+stop_words = set(stopwords.words('english'))
+
+clean_tokens = [w for w in tokens if w not in stop_words and w.isalpha()]
+
+ps = PorterStemmer()
+lemmatizer = WordNetLemmatizer()
+
+stemmed = [ps.stem(w) for w in clean_tokens]
+lemmed = [lemmatizer.lemmatize(w) for w in clean_tokens]
+
+vectorizer = TfidfVectorizer()
+tfidf_matrix = vectorizer.fit_transform([" ".join(lemmed)])
+
+print("\n")
+print("\nPOS Tags:", pos_tags)
+print("\nLemmatized:", lemmed)
+print("\nTF-IDF Matrix:\n", tfidf_matrix.toarray())

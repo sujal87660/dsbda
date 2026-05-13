@@ -1,0 +1,35 @@
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("train.csv")
+
+print(df.head())
+
+print(df.columns)
+
+sns.countplot(x="Survived", data=df)
+plt.title("Survival Count")
+plt.show()
+
+sns.countplot(x="Pclass", data=df)
+plt.title("Passenger Class")
+plt.show()
+
+sns.countplot(x="Sex", data=df)
+plt.title("Gender Count")
+plt.show()
+
+plt.hist(df["Fare"], bins=20)
+
+plt.title("Fare Distribution")
+plt.xlabel("Fare")
+plt.ylabel("Number of Passengers")
+
+plt.show()
+
+sns.boxplot(x=df["Fare"])
+
+plt.title("Fare Boxplot")
+
+plt.show()

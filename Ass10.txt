@@ -1,0 +1,32 @@
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("iris.csv")
+
+print(df.head())
+
+print("\nShape:")
+print(df.shape)
+
+print("\nData Types:")
+print(df.dtypes)
+
+print("\nColumns:")
+print(df.columns)
+
+df.hist(figsize=(10, 8))
+
+plt.show()
+
+sns.boxplot(x=df["SepalLengthCm"])
+plt.show()
+
+sns.boxplot(x=df["SepalWidthCm"])
+plt.show()
+
+sns.boxplot(x=df["PetalLengthCm"])
+plt.show()
+
+sns.boxplot(x=df["PetalWidthCm"])
+plt.show()

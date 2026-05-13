@@ -1,0 +1,41 @@
+import pandas as pd
+import numpy as np
+
+df = pd.read_csv("iris.csv")
+
+print(df.head())
+
+print("\nShape:")
+print(df.shape)
+
+print("\nMissing Values:")
+print(df.isnull().sum())
+
+print("\nData Types:")
+print(df.dtypes)
+
+grouped = df.groupby("Species")
+
+print("\nMean:")
+print(grouped.mean())
+
+print("\nMedian:")
+print(grouped.median())
+
+print("\nMinimum:")
+print(grouped.min(numeric_only=True))
+
+print("\nMaximum:")
+print(grouped.max(numeric_only=True))
+
+print("\nStandard Deviation:")
+print(grouped.std())
+
+print("\n25th Percentile:")
+print(grouped.quantile(0.25))
+
+print("\n50th Percentile:")
+print(grouped.quantile(0.50))
+
+print("\n75th Percentile:")
+print(grouped.quantile(0.75))

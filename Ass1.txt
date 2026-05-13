@@ -1,0 +1,38 @@
+import pandas as pd
+import numpy as np
+
+df = pd.read_csv("train.csv")
+
+print("First 5 Rows:")
+print(df.head())
+
+print("\nShape of Dataset:")
+print(df.shape)
+
+print("\nColumn Names:")
+print(df.columns)
+
+print("\nData Types:")
+print(df.dtypes)
+
+print("\nDataset Info:")
+print(df.info())
+
+print("\nMissing Values:")
+print(df.isnull().sum())
+
+print("\nStatistical Summary:")
+print(df.describe())
+
+df["Age"] = df["Age"].fillna(df["Age"].mean())
+df["Cabin"] = df["Cabin"].fillna("Unknown")
+df["Embarked"] = df["Embarked"].fillna(df["Embarked"].mode()[0])
+
+df["Sex"] = df["Sex"].map({"male": 0, "female": 1})
+
+embarked_data = pd.get_dummies(df["Embarked"], prefix="Embarked")
+
+df = pd.concat([df, embarked_data], axis=1)
+
+print("\nProcessed Dataset:")
+print(df.head())

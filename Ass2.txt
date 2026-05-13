@@ -1,0 +1,45 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("StudentPerformance.csv")
+
+print(df.head())
+
+print("\nShape:")
+print(df.shape)
+
+print("\nMissing Values:")
+print(df.isnull().sum())
+
+df["math_score"] = df["math_score"].fillna(df["math_score"].mean())
+df["placement_score"] = df["placement_score"].fillna(df["placement_score"].mean())
+
+df["club_join_date"] = df["club_join_date"].fillna(2019)
+
+print("\nData Types:")
+print(df.dtypes)
+
+df.boxplot(column=[
+    "math_score",
+    "reading_score",
+    "writing_score",
+    "placement_score"
+])
+
+plt.show()
+
+Q1 = df["math_score"].quantile(0.25)
+Q3 = df["math_score"].quantile(0.75)
+
+IQR = Q3 - Q1
+
+lower = Q1 - 1.5 * IQR
+upper = Q3 + 1.5 * IQR
+
+df = df[
+    (df["math_score"] >= lower) &
+    (df["math_score"] <= upper)
+]
+
+df["placement_score"] = np.log(df["placement_score"])

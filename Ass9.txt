@@ -1,0 +1,25 @@
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("train.csv")
+
+print(df.head())
+
+sns.boxplot(x="Sex", y="Age", hue="Survived", data=df)
+
+plt.title("Age Distribution by Gender and Survival")
+
+plt.show()
+
+sns.countplot(x="Sex", hue="Survived", data=df)
+
+plt.title("Survival Count by Gender")
+
+plt.show()
+
+sns.countplot(x="Pclass", hue="Survived", data=df)
+
+plt.title("Survival Count by Passenger Class")
+
+plt.show()
